@@ -1,35 +1,35 @@
 const gods = {
   Aphrodite: {
     color: "#e58da1", name: "Afrodyta",
-    art: `<path d="M32 12c-4 7-14 12-14 23a14 14 0 0 0 28 0C46 24 36 19 32 12Z"/><path d="M32 18v30M24 25c5 7 5 15 0 22m16-22c-5 7-5 15 0 22M21 39h22"/>`
+    art: `<path d="M8 62c3-12 13-18 24-18s21 6 24 18Z" fill="#6d4054"/><path d="M24 43h16v13H24z" fill="#e7ae9c"/><path d="M17 25c0-14 8-20 17-20 10 0 16 8 15 20l-3 19-9 10H26l-8-12Z" fill="#68445b"/><path d="M20 24c1-10 7-16 15-16 8 0 13 5 14 14-4-1-8-4-10-9-4 6-10 9-19 11Z" fill="#d8ae68"/><path d="M21 25c-2 8-1 18 5 25l5 4-6-14 1-13Zm26 0c2 8 1 18-5 25l-5 4 6-14-1-13Z" fill="#d8ae68"/><path d="M25 29h7m8 0h6m-15 0 2 2m9-2-2 2m-5 4 2 5 2-5m-6 10c3 2 6 2 9 0" fill="none" stroke="#573747" stroke-width="1.5" stroke-linecap="round"/><circle cx="32" cy="14" r="2" fill="#f3d9a1"/><circle cx="26" cy="12" r="1.5" fill="#f3d9a1"/><circle cx="38" cy="12" r="1.5" fill="#f3d9a1"/>`
   },
   Ares: {
     color: "#dd7164", name: "Ares",
-    art: `<path d="M18 37c0-12 6-21 14-26 8 5 14 14 14 26l-8 9H26l-8-9Z"/><path d="M18 34h28M25 46l7 7 7-7M32 11V5m-8 12-5-5m21 5 5-5"/>`
+    art: `<path d="M7 63c3-13 13-19 25-19s22 6 25 19Z" fill="#59404a"/><path d="M25 42h14v14H25z" fill="#bd8266"/><path d="M18 25c0-11 6-18 14-18s14 7 14 18l-3 15-7 12H27l-7-12Z" fill="#bd8266"/><path d="M13 25c0-15 8-22 19-22s19 8 19 22l-7-7-5-9-7 9-11 6-2 12Z" fill="#6b7371" stroke="#dfbd79" stroke-width="2"/><path d="m13 24 19-7 19 7m-20-7V5m-8 24h7m8 0h7m-14 2 2 2m8-2-2 2m-9 10c5 5 11 5 16 0m-16-2v9m8-9v11m8-11v9" fill="none" stroke="#45383b" stroke-width="1.7" stroke-linecap="round"/><path d="M19 54h26l9 9H10Z" fill="#81545a"/>`
   },
   Artemis: {
     color: "#82a973", name: "Artemida",
-    art: `<path d="M22 10c17 7 17 37 0 44M22 10c-4 15 3 29 0 44M22 32l23-15m-9 24 9 6m-9-6 4 10"/>`
+    art: `<path d="M7 63c3-13 13-19 25-19s22 6 25 19Z" fill="#49614e"/><path d="M25 43h14v13H25z" fill="#c99573"/><path d="M18 25c0-12 6-19 14-19s14 7 14 19l-3 17-7 10H28l-7-10Z" fill="#c99573"/><path d="M17 24C17 10 24 4 33 4c10 0 16 8 15 21-4-4-7-9-8-15-5 7-12 11-23 14Z" fill="#513f36"/><path d="M20 25c0 12 3 21 9 27l-5-15 1-12Zm26 0c0 12-3 21-9 27l5-15-1-12Z" fill="#513f36"/><path d="M24 29h7m9 0h6m-14 1 2 2m8-2-2 2m-8 5 2 5 2-5m-6 9c3 2 6 2 9 0" fill="none" stroke="#65483d" stroke-width="1.5" stroke-linecap="round"/><path d="M23 13c6-6 14-6 20 0" fill="none" stroke="#d8c17a" stroke-width="2"/><path d="M43 10a6 6 0 1 0 7 8 7 7 0 0 1-7-8Z" fill="#eddaa1"/>`
   },
   Athena: {
     color: "#ddc96f", name: "Atena",
-    art: `<path d="M15 27c4-8 10-12 17-12s13 4 17 12v13c-5 6-11 9-17 9s-12-3-17-9V27Z"/><circle cx="24" cy="31" r="4"/><circle cx="40" cy="31" r="4"/><path d="m29 40 3-4 3 4-3 3-3-3ZM20 16l2-8 10 5 10-5 2 8"/>`
+    art: `<path d="M7 63c3-13 13-19 25-19s22 6 25 19Z" fill="#66706d"/><path d="M25 42h14v14H25z" fill="#e0b895"/><path d="M18 25c0-12 6-19 14-19s14 7 14 19l-3 17-7 10H28l-7-10Z" fill="#e0b895"/><path d="M13 27 16 9l8 5 8-8 8 8 8-5 3 18-8-8-5-9-6 8-11 4Z" fill="#c5a85f" stroke="#e9d691" stroke-width="1.5"/><path d="M22 18c6-10 18-12 26-1" fill="none" stroke="#f0dfa0" stroke-width="2"/><path d="M24 30h7m9 0h6m-14 1 2 2m8-2-2 2m-8 5 2 4 2-4m-6 8c3 2 6 2 9 0" fill="none" stroke="#735d4d" stroke-width="1.5" stroke-linecap="round"/><path d="M20 54h24l10 9H10Z" fill="#8a7753"/>`
   },
   Demeter: {
     color: "#91c9d5", name: "Demeter",
-    art: `<path d="M32 52V12m0 13c-8 0-13-5-14-12 8 0 13 5 14 12Zm0 10c8 0 13-5 14-12-8 0-13 5-14 12Zm0-1c-8 0-13-5-14-12 8 0 13 5 14 12Zm0 11c8 0 13-5 14-12-8 0-13 5-14 12Z"/>`
+    art: `<path d="M7 63c3-13 13-19 25-19s22 6 25 19Z" fill="#688d91"/><path d="M25 42h14v14H25z" fill="#d6b398"/><path d="M17 26c0-13 7-20 16-20s16 7 16 20l-4 17-7 10H28l-7-10Z" fill="#d6b398"/><path d="M16 28c-1-17 6-24 17-24s18 8 16 25l-7-9-3-9-7 9-11 5Z" fill="#e5e0d1"/><path d="M21 28c0 13 3 21 10 27l-5-16V26Zm23 0c0 13-3 21-10 27l5-16V26Z" fill="#e5e0d1"/><path d="M23 31h7m10 0h6m-14 1 2 2m8-2-2 2m-8 5 2 4 2-4m-7 8c4 2 8 2 12 0" fill="none" stroke="#79675b" stroke-width="1.5" stroke-linecap="round"/><path d="M18 17c5-7 9-9 14-9m14 9c-5-7-9-9-14-9" fill="none" stroke="#c1a961" stroke-width="2"/><path d="M24 54h16l14 9H10Z" fill="#8eaa8b"/>`
   },
   Dionysus: {
     color: "#c28ec6", name: "Dionizos",
-    art: `<path d="M31 17c-5-8 2-12 9-9-1 6-4 9-9 9Zm0 0c-5-5-12-3-13 3 4 4 9 4 13-3Zm0 0c5-5 12-3 13 3-4 4-9 4-13-3Z"/><circle cx="23" cy="28" r="6"/><circle cx="40" cy="28" r="6"/><circle cx="32" cy="35" r="6"/><circle cx="24" cy="42" r="6"/><circle cx="40" cy="42" r="6"/><circle cx="32" cy="49" r="6"/>`
+    art: `<path d="M7 63c3-13 13-19 25-19s22 6 25 19Z" fill="#69516f"/><path d="M25 42h14v14H25z" fill="#dcae8c"/><path d="M18 25c0-12 6-19 14-19s14 7 14 19l-3 17-7 10H28l-7-10Z" fill="#dcae8c"/><path d="M18 25c-1-13 5-21 14-21 9 0 16 8 14 21l-7-8-7-9-6 10Z" fill="#5a4160"/><path d="M21 24c2-7 4-11 8-14m-5 17c2 9 5 13 8 17m10-20c-2 9-5 13-8 17" fill="none" stroke="#8f6c91" stroke-width="3" stroke-linecap="round"/><path d="M24 30h7m9 0h6m-14 1 2 2m8-2-2 2m-8 5 2 4 2-4m-6 8c3 2 6 2 9 0" fill="none" stroke="#765448" stroke-width="1.5" stroke-linecap="round"/><circle cx="18" cy="16" r="3" fill="#aa5272"/><circle cx="47" cy="13" r="3" fill="#aa5272"/><circle cx="32" cy="10" r="3" fill="#aa5272"/><path d="M17 15c3-4 7-6 11-6m8 0c4 0 8 2 11 6" fill="none" stroke="#91a96d" stroke-width="2"/>`
   },
   Poseidon: {
     color: "#6eaed1", name: "Posejdon",
-    art: `<path d="M32 50V12m0 14c-2-9-8-13-15-13 0 9 5 14 15 14m0-1c2-9 8-13 15-13 0 9-5 14-15 14M17 49c5-4 10-4 15 0s10 4 15 0"/>`
+    art: `<path d="M6 63c3-12 13-18 26-18s23 6 26 18Z" fill="#446c83"/><path d="M25 42h14v13H25z" fill="#bb9276"/><path d="M17 24c0-12 6-19 15-19s15 7 15 19l-4 18-7 11H28l-7-11Z" fill="#bb9276"/><path d="M18 26c-2-14 3-22 14-22s17 8 14 22l-8-11-6-8-7 9Z" fill="#e0dfd1"/><path d="M21 28c0 14 5 22 11 26 6-4 11-12 11-26l-5-6-6 7-6-7Z" fill="#d5d3c7"/><path d="M22 31h7m11 0h6m-14 1 2 2m8-2-2 2m-9 5 3 3 3-3m-12 4 5 7m15-7-5 7" fill="none" stroke="#6e5347" stroke-width="1.7" stroke-linecap="round"/><path d="M11 16V4m0 5C8 5 5 5 3 6c1 4 4 5 8 5m0-2c2-4 5-5 8-4-1 4-4 6-8 6" fill="none" stroke="#a9d8e2" stroke-width="2"/>`
   },
   Zeus: {
     color: "#e7c55e", name: "Zeus",
-    art: `<path d="M37 8 19 34h12l-4 22 18-27H33l4-21Z"/><path d="M13 18h8m22 27h8"/>`
+    art: `<path d="M6 63c3-13 13-19 26-19s23 6 26 19Z" fill="#686879"/><path d="M25 41h14v15H25z" fill="#d8b695"/><path d="M17 23c0-13 6-20 15-20s15 7 15 20l-4 16-7 14H28L21 39Z" fill="#d8b695"/><path d="M17 24C14 9 21 3 32 3s18 6 15 21l-8-10-7-7-7 9Z" fill="#ded8ca"/><path d="M20 29c0 12 4 23 12 28 8-5 12-16 12-28l-6-5-6 6-6-6Z" fill="#ded8ca"/><path d="M22 31h7m11 0h6m-14 1 2 2m8-2-2 2m-9 5 3 3 3-3m-13 4 6 10m17-10-6 10" fill="none" stroke="#756052" stroke-width="1.6" stroke-linecap="round"/><path d="m44 8-7 9h6l-4 8 10-12h-6l3-5Z" fill="#efcf72"/>`
   }
 };
 
