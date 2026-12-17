@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duo Boons — Hades Build Archive</title>
+    <meta name="theme-color" content="#111c18" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <aside class="sidebar">
+      <a class="brand" href="./index.html" aria-label="Powrót do Hades Build Archive">
+        <span class="brand-mark">H</span>
+        <span class="brand-text">
+          <strong>HADES</strong>
+          <small>BUILD ARCHIVE</small>
+        </span>
+      </a>
+
+      <nav class="weapon-nav duo-sidebar-nav" aria-label="Nawigacja">
+        <p class="nav-label">Archiwum</p>
+        <a class="weapon-nav-item duo-nav-item" href="./index.html">
+          <span class="weapon-icon">⚔</span><span>Buildy broni</span>
+        </a>
+        <a class="weapon-nav-item active duo-nav-item" href="./duo-boons.html" aria-current="page">
+          <span class="weapon-icon">✦</span><span>Pary bogów</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Archivum / Duo Boons</p>
+          <h1>Pary bogów</h1>
+        </div>
+        <label class="search duo-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="duoSearch" type="search" placeholder="Szukaj daru lub boga..." />
+        </label>
+      </header>
+
+      <section class="duo-intro">
+        <p class="kicker">Boskie synergie</p>
+        <h2>Gdy moce się łączą</h2>
+        <p>Przeglądaj duo-boony — wyjątkowe dary, które pojawiają się, gdy Zagreus zdobędzie błogosławieństwa dwojga bogów Olimpu.</p>
+        <div class="duo-controls">
+          <span id="duoCount" aria-live="polite"></span>
+          <div class="god-filters" id="godFilters" aria-label="Filtruj według boga"></div>
+        </div>
+      </section>
+
+      <section class="duo-grid" id="duoGrid" aria-label="Dary par bogów"></section>
+    </main>
+    <script src="./duo-boons.js"></script>
+  </body>
+</html>
