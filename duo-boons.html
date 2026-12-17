@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Duo Boons — Hades Build Archive</title>
+    <title>Dary łączone — Hades Build Archive</title>
     <meta name="theme-color" content="#111c18" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,7 +35,7 @@
     <main class="main">
       <header class="topbar">
         <div>
-          <p class="eyebrow">Archivum / Duo Boons</p>
+          <p class="eyebrow">Archiwum / Dary łączone</p>
           <h1>Pary bogów</h1>
         </div>
         <label class="search duo-search">
@@ -55,6 +55,20 @@
       </section>
 
       <section class="duo-grid" id="duoGrid" aria-label="Dary par bogów"></section>
+
+      <section class="reference-section" aria-labelledby="matrixTitle">
+        <div class="reference-heading">
+          <div>
+            <p class="kicker">Szybka ściąga</p>
+            <h2 id="matrixTitle">Macierz darów i legend</h2>
+            <p>Polskie, skrócone opisy efektów. Przewiń tabelę w bok, aby zobaczyć wszystkie bóstwa.</p>
+          </div>
+          <span class="reference-count">30 darów łączonych · 8 legendarnych</span>
+        </div>
+        <div class="matrix-scroll" tabindex="0" aria-label="Przewijana macierz darów bogów">
+          <table class="duo-matrix" id="duoMatrix"></table>
+        </div>
+      </section>
     </main>
     <script src="./duo-boons.js"></script>
   </body>

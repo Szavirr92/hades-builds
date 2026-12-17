@@ -30,6 +30,10 @@ const gods = {
   Zeus: {
     color: "#e7c55e", name: "Zeus",
     art: `<path d="M6 63c3-13 13-19 26-19s23 6 26 19Z" fill="#686879"/><path d="M25 41h14v15H25z" fill="#d8b695"/><path d="M17 23c0-13 6-20 15-20s15 7 15 20l-4 16-7 14H28L21 39Z" fill="#d8b695"/><path d="M17 24C14 9 21 3 32 3s18 6 15 21l-8-10-7-7-7 9Z" fill="#ded8ca"/><path d="M20 29c0 12 4 23 12 28 8-5 12-16 12-28l-6-5-6 6-6-6Z" fill="#ded8ca"/><path d="M22 31h7m11 0h6m-14 1 2 2m8-2-2 2m-9 5 3 3 3-3m-13 4 6 10m17-10-6 10" fill="none" stroke="#756052" stroke-width="1.6" stroke-linecap="round"/><path d="m44 8-7 9h6l-4 8 10-12h-6l3-5Z" fill="#efcf72"/>`
+  },
+  Hermes: {
+    color: "#e2a966", name: "Hermes",
+    art: `<path d="M7 63c3-13 13-19 25-19s22 6 25 19Z" fill="#58756c"/><path d="M25 42h14v14H25z" fill="#d7a982"/><path d="M18 25c0-12 6-19 14-19s14 7 14 19l-3 17-7 10H28l-7-10Z" fill="#d7a982"/><path d="M18 23c0-12 5-18 14-18s14 6 14 18l-7-6-7-9-7 9Z" fill="#704f3c"/><path d="M20 15 13 8l2 12m29-5 7-7-2 12" fill="none" stroke="#e2c36d" stroke-width="2"/><path d="M23 30h7m10 0h6m-14 1 2 2m8-2-2 2m-8 5 2 4 2-4m-6 8c3 2 6 2 9 0" fill="none" stroke="#725445" stroke-width="1.5" stroke-linecap="round"/>`
   }
 };
 
@@ -39,7 +43,7 @@ const duos = [
   ["Parting Shot", "Aphrodite", "Athena", "Rzut zadaje obrażenia od tyłu, jeśli trafia wrogów w plecy."],
   ["Cold Embrace", "Aphrodite", "Demeter", "Promień Kryształowego Promienia śledzi Zagreusa, zadając większe obrażenia."],
   ["Low Tolerance", "Aphrodite", "Dionysus", "Wrogowie mogą otrzymać więcej ładunków Zatrucia."],
-  ["Sweet Nectar", "Aphrodite", "Poseidon", "Kamienie szlachetne zwiększają poziom wszystkich znalezionych darów."],
+  ["Sweet Nectar", "Aphrodite", "Poseidon", "Granaty Mocy skuteczniej podnoszą poziom zdobytych darów."],
   ["Smoldering Air", "Aphrodite", "Zeus", "Wskaźnik Wsparcia napełnia się szybciej, ale zatrzymuje się na połowie."],
   ["Hunting Blades", "Ares", "Artemis", "Wir Ostrza Śmierci porusza się szybciej i namierza wrogów."],
   ["Merciful End", "Ares", "Athena", "Odbicie ataku Ateny natychmiast aktywuje Klątwę Zagłady."],
@@ -58,13 +62,31 @@ const duos = [
   ["Cold Fusion", "Demeter", "Zeus", "Porażenie nie znika z wrogów, gdy aktywuje się jego obrażenia."],
   ["Exclusive Access", "Dionysus", "Poseidon", "Wszystkie zdobywane dary mają co najmniej rzadkość Epicką."],
   ["Scintillating Feast", "Dionysus", "Zeus", "Pioruny regularnie uderzają we wrogów wewnątrz Chmury Wina."],
-  ["Sea Storm", "Poseidon", "Zeus", "Odrzucenie wroga przez dar Posejdona wywołuje uderzenie pioruna."]
+  ["Sea Storm", "Poseidon", "Zeus", "Odrzucenie wroga przez dar Posejdona wywołuje uderzenie pioruna."],
+  ["Unhealthy Fixation", "Aphrodite", "Hermes", "Osłabienie może zauroczyć przeciwnika na krótki czas."],
+  ["Curse of Drowning", "Ares", "Poseidon", "Rzut Posejdona zamienia się w serię fal wokół Zagreusa."],
+  ["Unshakable Mettle", "Athena", "Poseidon", "Nie można cię ogłuszyć, a bossowie zadają mniej obrażeń."],
+  ["Calculated Risk", "Athena", "Hermes", "Pociski przeciwników poruszają się wolniej."],
+  ["Huge Catch", "Poseidon", "Hermes", "Łowiska pojawiają się znacznie częściej."]
 ].map(([name, first, second, effect]) => ({ name, first, second, effect }));
 
+const legendaryBoons = [
+  ["Vicious Cycle", "Ares", "Wir Ostrza zadaje coraz większe obrażenia przy kolejnych trafieniach."],
+  ["Fully Loaded", "Artemis", "Zwiększa liczbę dostępnych ładunków Rzutu."],
+  ["Divine Protection", "Athena", "Otrzymujesz osłonę, która co jakiś czas niweluje trafienie."],
+  ["Winter Harvest", "Demeter", "Silnie wychłodzeni przeciwnicy pękają przy niskim poziomie zdrowia."],
+  ["Black Out", "Dionysus", "Zatruci w Chmurze Wina otrzymują dodatkowe obrażenia."],
+  ["Splitting Bolt", "Zeus", "Błyskawice wywołują dodatkowe, odbijające się wyładowanie."],
+  ["Greater Recall", "Hermes", "Kamienie Rzutu same wracają do Zagreusa."],
+  ["Bad News", "Hermes", "Pierwsze trafienie wroga bez wbitego Kamienia Rzutu zadaje dodatkowe obrażenia."]
+].map(([name, god, effect]) => ({ name, god, effect }));
+
+const matrixOrder = ["Aphrodite", "Ares", "Artemis", "Athena", "Demeter", "Dionysus", "Poseidon", "Zeus", "Hermes"];
 let activeGod = "";
 const grid = document.getElementById("duoGrid");
 const search = document.getElementById("duoSearch");
 const filters = document.getElementById("godFilters");
+const matrix = document.getElementById("duoMatrix");
 
 function renderFilters() {
   filters.innerHTML = `<button class="god-filter active" data-god="">Wszyscy bogowie</button>` +
@@ -102,11 +124,44 @@ function renderDuos() {
       <p class="duo-gods">${gods[duo.first].name} <span>×</span> ${gods[duo.second].name}</p>
       <h2>${duo.name}</h2>
       <p class="duo-effect">${duo.effect}</p>
-      <span class="duo-tag">Duo boon</span>
+      <span class="duo-tag">Dar łączony</span>
     </article>
   `).join("") : `<p class="no-duos">Nie znaleziono duo-boonów dla tego wyszukiwania.</p>`;
+}
+
+function godPortrait(id, small = false) {
+  const god = gods[id];
+  return `<span class="${small ? "matrix-portrait" : "deity-badge"}" style="--god-color:${god.color}" role="img" aria-label="${god.name}"><svg viewBox="0 0 64 64" aria-hidden="true">${god.art}</svg></span>`;
+}
+
+function renderMatrix() {
+  const pairs = new Map(duos.map(duo => [[duo.first, duo.second].sort().join("|"), duo]));
+  const legends = new Map();
+  legendaryBoons.forEach(boon => {
+    legends.set(boon.god, [...(legends.get(boon.god) || []), boon]);
+  });
+  const header = `<thead><tr><th scope="col">Bóg</th>${matrixOrder.map(id =>
+    `<th scope="col"><span class="matrix-god">${godPortrait(id, true)}<span>${gods[id].name}</span></span></th>`
+  ).join("")}</tr></thead>`;
+  const rows = matrixOrder.map(rowGod => `
+    <tr>
+      <th scope="row"><span class="matrix-god">${godPortrait(rowGod, true)}<span>${gods[rowGod].name}</span></span></th>
+      ${matrixOrder.map(columnGod => {
+        const duo = pairs.get([rowGod, columnGod].sort().join("|"));
+        const entries = [
+          ...(duo ? [{ name: duo.name, effect: duo.effect, kind: "Duo" }] : []),
+          ...(rowGod === columnGod ? (legends.get(rowGod) || []).map(boon => ({ ...boon, kind: "Legendarny" })) : [])
+        ];
+        return `<td>${entries.length ? entries.map(entry =>
+          `<article class="matrix-entry"><span class="matrix-kind">${entry.kind}</span><strong>${entry.name}</strong><p>${entry.effect}</p></article>`
+        ).join("") : `<span class="matrix-empty" aria-label="Brak specjalnego daru">—</span>`}</td>`;
+      }).join("")}
+    </tr>
+  `).join("");
+  matrix.innerHTML = `${header}<tbody>${rows}</tbody>`;
 }
 
 search.addEventListener("input", renderDuos);
 renderFilters();
 renderDuos();
+renderMatrix();
